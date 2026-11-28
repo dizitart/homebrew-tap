@@ -1,6 +1,6 @@
 cask "kruftle" do
-  version "0.2.13"
-  sha256 "ff478c7b6764e868e1102820c0874d6697e1d6821561f7cc3334b8ac9a1d51cc"
+  version "0.2.14"
+  sha256 "3cdeb3ecc30838b315a78d53ccb356798edfbc8b4eb9b7bd768630ebbd035432"
 
   url "https://github.com/dizitart/kruftle/releases/download/v#{version}/Kruftle-#{version}-macos.zip"
   name "Kruftle"
