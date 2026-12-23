@@ -1,0 +1,32 @@
+name: Update Alpona
+
+# Looks for a newer published release of Alpona and puts it into its cask. Uses this repository's own
+# token, so no secret is needed. To update at once: gh workflow run alpona.yml -R dizitart/homebrew-tap
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alpona
+
+jobs:
+  cask:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          version=$(gh release view --repo dizitart/alpona --json tagName -q '.tagName | ltrimstr("v")')
+          sha=$(gh release download "v$version" --repo dizitart/alpona -p checksums.txt -O - |
+            awk -v f="alpona-$version-macos.zip" '$2 == f { print $1 }')
+          [ -n "$sha" ] || { echo "::error::no checksum for the macOS zip in v$version"; exit 1; }
+          sed -i -E "s/^  version \".*\"/  version \"$version\"/; s/^  sha256 \".*\"/  sha256 \"$sha\"/" Casks/alpona.rb
+          git diff --quiet && { echo "The cask is already at $version."; exit 0; }
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qam "alpona $version"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
