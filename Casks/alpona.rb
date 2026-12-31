@@ -1,6 +1,6 @@
 cask "alpona" do
-  version "0.2.0"
-  sha256 "c350dc0e3055236e7ead5ad33e64721a454f8b6dffff75259e14e40976a14f57"
+  version "0.3.0"
+  sha256 "60b8c513a226125353c913baa7f1567734af089ca31a945da5083e179ea79a9b"
 
   url "https://github.com/dizitart/alpona/releases/download/v#{version}/alpona-#{version}-macos.zip"
   name "Alpona"
